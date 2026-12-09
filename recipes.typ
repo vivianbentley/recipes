@@ -273,23 +273,6 @@
 }
 // all recipes
 #let all-recipes = (
-  // recipe(
-  //   "introduction",
-  //   "Cookbook Intro",
-  //   image-path: "imgs/intro",
-  //   (
-  //     ([], [], []),
-  //   ),
-  //   [
-  //     These are a selection of some of our go to recipes
-  //     over the past few years. We've got a huge cookbook collection
-  //     and have been slowly working through them and honing
-  //     our favorites.
-  //     We hope you can find something in here that
-  //     you love! We've included gluten free and nut free tags to help
-  //     those with dietary restrictions.
-  //   ],
-  // ),
   recipe(
     "main",
     "Gado Gado",
@@ -1442,7 +1425,7 @@
       until doubled in size.
 
       Divide the dough
-      Punch down dough and divide into #u[12–18 pieces].
+      Punch down dough and divide into #u[12-18 pieces].
 
       Fill and steam
       Roll each piece flat.
@@ -1452,6 +1435,35 @@
 
     ],
   ),
+  recipe(
+    "main",
+    "West African Peanut Stew",
+    is-nf: false,
+    is-gf: true,
+    image-path: "imgs/manapua.jpg",
+    image-above: true,
+    adapted-from: "Purple Carrot",
+    (
+      ([1 cup], [white quinoa]),
+      ([4 cloves], [garlic], [peeled and minced]),
+      ([2 oz], [minced ginger]),
+      ([2], [red onions], [peeled and chopped]),
+      ([8 tsp], [vegetable broth concentrate]),
+      ([#frac(1, 2) cup], [organic peanut butter]),
+      ([2 tsp], [sriracha], [partial use]),
+      ([27.52 oz], [crushed tomatoes], [partial use]),
+      ([8 oz], [Swiss chard], [leaves and stems thinly sliced]),
+      ([#frac(1, 2) cup], [peanuts]),
+      ([2 tbsp], [olive oil], [from your kitchen]),
+      ([to taste], [salt]),
+      ([to taste], [pepper]),
+    ),
+    [
+      Description
+
+    ],
+  ),
+
   //   recipe(
   //     "treat",
   //     "title",
