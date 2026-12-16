@@ -1,11 +1,9 @@
 // To Do:
 // How to optimize so a recipe stays on the same page (images don't get orphaned)
-// How to group salads and soups together (or alphabetical sort?)
 // Add index by ingredients?
 // Add cook time / serving size
 // add ella's cookie gun recipe
 // how to add a intro page
-// how to have a 'mobile version'
 
 #import "@preview/in-dexter:0.7.2": *
 
@@ -29,9 +27,9 @@
 // small content functions and variables
 #let mult = super[‡]
 #let group-num = "A"
-#let group-divide-color = maroon
+#let group-divide-color = green.darken(80%)
 #let u(txt) = text(weight: "black", txt)
-#let i(txt) = text(eastern, weight: "black", txt)
+#let i(txt) = text(olive.lighten(20%), weight: "black", txt)
 #let gg(num, p: true) = [#if p [(];group *#text(group-divide-color, numbering(group-num, num))*#if p [)]]
 #let g(num) = gg(num, p: false)
 #let status(txt, supp: "") = text(luma(70%))[#v(0cm) #align(right)[_#supp #txt;_]]
@@ -121,7 +119,7 @@
 // add colors here if you need more sections
 #let colors = (
   "#FFFFFF",
-  // "#116e11",
+  "#FFFFFF",
   "#FFFFFF",
   "#FFFFFF",
   "#FFFFFF",
@@ -133,6 +131,7 @@
   // "#F2D0A9",
   // "#F1E3D3",
   // "#99C1B9",
+  // "#99C1B9",
   // "#8E7DBE",
 )
 // recipe function
@@ -141,7 +140,8 @@
   // "introduction",
   "bread",
   "breakfast",
-  "side",
+  "soup",
+  "salad",
   "main",
   "treat",
 )
@@ -151,6 +151,8 @@
   "icons/pin.svg",
   "icons/toaster.svg",
   "icons/pot.svg",
+  "icons/greensalad.svg",
+  //#fce4e4
   "icons/dish.svg",
   "icons/ware.svg",
 )
@@ -170,6 +172,7 @@
   image-path: none,
   image-above: false,
   image-below: false,
+  post_it_note: none,
 ) = {
   assert(recipe-type in recipe-types, message: "bad recipe type >:(")
   let gluten-freeable = if is-gf { "gf" } else { none }
@@ -200,7 +203,11 @@
             dietary-symbol(gluten-freeable),
           )
         }
-      ] #label(title)
+      ]
+      #if post_it_note != none {
+        block(height: auto, fill: olive.lighten(85%), inset: 8pt, radius: 4pt, post_it_note, stroke: olive.darken(20%))
+      }
+      #label(title)
       #v(0.2cm)
       #if adapted-from != none { status(adapted-from, supp: "adapted from") }
       #v(0.2cm)
@@ -228,10 +235,10 @@
     .before(next-section-location, inclusive: false)
   let heading-count = category-counter.get().first()
   let style-indx = calc.rem(heading-count, colors.len())
-  let page-color = rgb(colors.at(style-indx))
+  let page-color = olive
   let icon = read(recipe-type-symbols.at(style-indx))
   set page(
-    fill: page-color.lighten(30%),
+    fill: page-color.lighten(80%),
     background: {
       rect(width: 100% - 20pt, height: 100% - 20pt, stroke: page-color.saturate(20%) + 5pt)
       place(center + horizon, dy: -80pt - 140pt * int(heading-count == 0), image(
@@ -245,7 +252,7 @@
   )
   category-counter.step()
   if heading-count == 0 {
-    let heading-color = rgb("#2E1F27")
+    let heading-color = olive
     v(4cm)
     align(center, box(stroke: (paint: heading-color, thickness: 2pt), radius: 45pt, inset: 10pt, box(
       stroke: (paint: heading-color, thickness: 8pt),
@@ -255,7 +262,7 @@
       #text(heading-color, 40pt)[Favorite \ Recipes]
       #line(stroke: heading-color, length: 30%)
       #v(0.3cm)
-      #text(heading-color)[_compiled by Vivian and her lover_]
+      #text(heading-color)[_compiled by Vivian and Roumen_]
     ]))
     v(1fr)
   }
@@ -307,6 +314,7 @@
 
       Serve noodles with cooked tofu and #g(3).
     ],
+    post_it_note: "Miles and Madi made us this dinner when we visited them in Florida. I love peanut butter forward dishes",
   ),
   recipe(
     "breakfast",
@@ -333,7 +341,7 @@
     ],
   ),
   recipe(
-    "side",
+    "salad",
     "Black Bean Salad",
     image-path: "imgs/blackbeansalad.jpg",
     is-gf: true,
@@ -373,6 +381,8 @@
     is-nf: true,
     image-path: "imgs/rajma.jpg",
     image-below: true,
+    post_it_note: "The first dish Roumen cooked for me, and won over my stomache. A hearty, reliable dish.",
+
     adapted-from: "The Recipe Hut",
     (
       1,
@@ -434,6 +444,7 @@
     image-below: true,
     is-gf: true,
     is-nf: true,
+    post_it_note: "My Aunty and Uncle cooked this for us, and I just had to get the recipe. An excellent chili recipe and you can tune the spice to just how you like",
     adapted-from: "Aunty and Uncle family recipe",
     (
       ([3 tablespoons], [avocado oil]),
@@ -454,22 +465,26 @@
     ),
     [ In a large pot, heat avocado oil over medium heat.
       Add 2 cups diced yellow onion and 3 cloves minced garlic. Sauté for about #u[5 minutes] until the onions are softened.
+
       Add 1 lb ground impossible meat to the pot. Season with 2 tsp salt and 1 tsp black pepper. Cook until the impossible meat is browned and fully cooked.
       Stir in 2 tsp cumin, 1½ tsp oregano, 1 tsp coriander, 1½ tsp chili powder, and ½ tsp cayenne pepper. Cook for #u[1-2 minutes] until the spices become fragrant.
+
       Add 2-4 oz diced green chilies, 2 cans of white beans, 2 cups veggie broth, and 2 bay leaves. Stir everything together.
       In a blender or food processor, blend 1 can of white beans into a smooth puree. Add this puree to the pot and stir well.
+
       Bring the mixture to a boil, then reduce the heat to a simmer. Let it cook for about #u[30-40 minutes], stirring occasionally, to allow the flavors to meld and the chili to thicken.
       Remove the bay leaves. Serve the chili hot with sourdough bread, vegan sour cream, vegan cheese, and any other desired toppings.
     ],
   ),
   recipe(
-    "side",
+    "soup",
     "Cauliflower Soup",
     is-gf: true,
     is-nf: true,
     // image-above: true,
     image-path: "imgs/Vegan-Cauliflower-Soup-7.jpg",
     adapted-from: link("https://happykitchen.rocks/silky-vegan-cauliflower-soup/")[Happy Kitchen],
+    post_it_note: "This recipe made me realize that soup is basically just a vegetable hot smoothie",
     (
       ([1 head], ingredient[cauliflower]),
       ([1 tablespoon], [olive oil]),
@@ -552,7 +567,7 @@
   ),
 
   recipe(
-    "main",
+    "soup",
     "Kimchi Jjigae",
     is-gf: true,
     is-nf: true,
@@ -571,7 +586,7 @@
       ([2 cups], [ kimchi]),
       ([2 tablespoons], [gochugaru]),
       ([2 tablespoons], [gochujang]),
-      ([2 tablespoons], [soy sauce]),
+      ([2 tablespoons], [soy sauce or liquid aminos for GF]),
       ([1/2 teaspoon], [cracked black pepper]),
       ([2 cups], [vegetable broth]),
       ([16 ounces], [medium-firm tofu]),
@@ -580,7 +595,11 @@
     [
       Start rice cooking in the rice cooker. Add sesame oil and vegetable oil to a large pot.
       Add diced onion, scallion whites, garlic, and ginger until garlic softens and onions begin to throw translucent (about 2 minutes). Add the gochugaru and stir regularly so that it doesn't burn.
-      Next, add your potatoes, kimchi, and gochujang. Stir all the contents of the pot together until they are all evenly coated. Deglaze your pot with soy sauce, stirring so that everything is well-incorporated. Add cracked black pepper. Then, add your vegetable broth. Increase the heat to a medium-high until the pot comes to a boil. Then reduce heat to low and allow the pot to simmer for about 10 minutes, until potatoes are cooked.
+
+      Next, add your potatoes, kimchi, and gochujang. Stir all the contents of the pot together until they are all evenly coated. Deglaze your pot with soy sauce, stirring so that everything is well-incorporated. Add cracked black pepper.
+
+      Then, add your vegetable broth. Increase the heat to a medium-high until the pot comes to a boil. Then reduce heat to low and allow the pot to simmer for about 10 minutes, until potatoes are cooked.
+
       Add your sliced tofu, black beans. Cook for an additional 3 minutes, until potatoes are fully cooked. Garnish with scallion greens, an extra drizzle of sesame oil (optional), and remove from heat. Serve with bowl of rice.
     ],
   ),
@@ -616,11 +635,15 @@
       ([to taste], [cilantro], [chopped]),
     ),
     [Press the tofu. We use a tofu press (one of our most used kitchen gizmos) but you can make a homemade press by placing a heavy pan on top of the tofu with something underneath to soak up the water.
+
       Preheat the oven to #u[400°F] and line a baking sheet with parchment paper.
       Slice the tofu into about 6 slices. Now, rip each slice into medium-large pieces. Ripping gives the tofu a great texture for this dish.
+
       Add the tofu pieces to a large bowl along with the olive oil, potato starch and salt. Stir gently to coat. Arrange the tofu evenly on the prepared pan, and bake for #u[25-30 minutes], until golden and crispy.
+
       While the tofu bakes, start the rice cooker.
       Then prepare the sauce: Melt the 2 tablespoons of vegan butter in a large pan over medium-high heat. Saute the onion for #u[3-4 minutes] in the butter, then add the ginger and garlic and cook for 1 more minute. Add the spices, salt, tomato paste and coconut milk. Stir until smooth and combined, then simmer for 5-10 minutes, stirring frequently.
+
       When the tofu is done baking, add it to the sauce and stir to coat the pieces. Serve over rice. Garnish with chopped fresh cilantro. Enjoy!
     ],
   ),
@@ -927,7 +950,7 @@
     ],
   ),
   recipe(
-    "side",
+    "soup",
     "Eggless Drop Soup",
     is-nf: true,
     image-below: true,
@@ -1012,7 +1035,7 @@
     ],
   ),
   recipe(
-    "side",
+    "salad",
     "Warm Cous Cous Spiced Salad",
     is-gf: true,
     is-nf: true,
@@ -1032,23 +1055,20 @@
       ([2 tsp], [lemon juice], [plus lemon wedges for serving]),
       ([#frac(1, 2) cup], [pearl couscous]),
     ),
-    [Cook the couscous
-      In a large saucepan, combine #u[#half cup] pearl couscous, #u[1] chopped carrot, #u[2 tsp] olive oil, and #u[#frac(1, 8) tsp] salt.
+    [In a large saucepan, combine #u[#half cup] pearl couscous, #u[1] chopped carrot, #u[2 tsp] olive oil, and #u[#frac(1, 8) tsp] salt.
       Cook over medium heat, stirring often, until about half of the grains are golden, ~#u[5 mins].
 
-      Add broth & spices
       Stir in #u[#frac(2, 3) cup] vegetable broth, #u[#half tsp] smoked paprika, and #u[#frac(1, 4) tsp] ground cumin.
       Bring to a simmer, reduce heat to low, cover, and cook gently, stirring occasionally, until broth is absorbed and couscous is tender but slightly chewy, ~#u[10–15 mins].
       Remove from heat and let sit, covered, #u[3 mins].
 
-      Finish & serve
       Stir in #u[1 (15-oz.) can] rinsed chickpeas, #u[#frac(1, 4) cup] raisins, #u[#frac(1, 4) cup] chopped parsley or cilantro, #u[2 tsp] lemon juice, and remaining #u[1 Tbsp] (3 tsp) olive oil.
       Season with additional salt and pepper to taste.
       Serve warm with lemon wedges on the side.
     ],
   ),
   recipe(
-    "side",
+    "salad",
     "Green Salad",
     image-above: false,
     image-path: "imgs/Strawberry-Arugula-Salad-with-Hemp-Seeds-and-Brown-Sugar-Pecans-Healthy-quick-and-satisfying-recipe-salad-strawberry-healthy-vegan-glutenfree-minimalistbaker.jpg",
@@ -1091,7 +1111,7 @@
     ],
   ),
   recipe(
-    "side",
+    "salad",
     "Pasta Salad",
     image-below: true,
     is-nf: true,
@@ -1124,7 +1144,7 @@
     ],
   ),
   recipe(
-    "main",
+    "soup",
     "Curry Lentil Soup",
     image-path: "imgs/lentil-soup-recipe-580x794.jpg",
     is-gf: true,
@@ -1240,7 +1260,8 @@
   recipe(
     "treat",
     "Chocolate Chip Cookies",
-    image-path: "imgs/Chocolate-Chip-Cookies-1-1-1024x1536-183090191.jpg",
+    image-path: "imgs/shortccc.jpg",
+    image-above: true,
     is-nf: true,
     // image-below: true,
     adapted-from: "Purely Kaylee",
@@ -1254,23 +1275,18 @@
       ([#frac(1, 2) tsp], [salt]),
       ([1 cup], [vegan chocolate chips]),
     ),
-    [Prepare the dough
-      In a large bowl, add vegan butter and brown sugar. Cream together until just combined, ~#u[1–2 mins].
-      Add plant-based milk and vanilla extract. Cream again to combine.
+    [In a large bowl, add vegan butter and brown sugar. Cream together until just combined, ~#u[1–2 mins]. Add plant-based milk and vanilla extract. Cream again to combine.
 
-      Add dry ingredients
-      Add all-purpose flour, baking soda, and salt. Fold until evenly combined, then stir in chocolate chips.
-      Cover dough and refrigerate #u[30 mins] or longer.
+      Add all-purpose flour, baking soda, and salt. Fold until evenly combined, then stir in chocolate chips. Cover dough and refrigerate #u[30 mins] or longer.
 
-      Bake the cookies
-      Preheat oven to #u[350°F] and line a baking sheet with parchment paper.
-      Scoop cookie dough into balls and place on prepared baking sheet.
+      Preheat oven to #u[350°F] and scoop cookie dough into balls and place on a silicone mat lined baking sheet.
+
       Bake #u[12 mins] on the middle rack, removing while centers are still slightly underbaked.
       Let cookies rest #u[5 mins] on baking sheet before serving.
     ],
   ),
   recipe(
-    "main",
+    "soup",
     "Tortilla Soup",
     image-path: "imgs/tortillasoup.jpg",
     image-below: true,
@@ -1320,7 +1336,7 @@
     "Crispy Tofu Tacos",
     image-path: "imgs/crispytofutaco.jpg",
     image-below: true,
-    is-gf: true,
+    is-gf: false,
     is-nf: true,
     adapted-from: "New York Times",
     (
@@ -1390,6 +1406,7 @@
     image-path: "imgs/manapua.jpg",
     image-above: true,
     adapted-from: "Ella's Recipe",
+    post_it_note: "We made the most delicious manapua together. While we didn't write down the filling recipe, (it will live on in Legend only) Ella shared the recipe for the excellent dough",
     (
       ([3 cups], [all-purpose flour], [plus extra for rolling]),
       ([1 packet], [active dry yeast]),
@@ -1440,7 +1457,7 @@
     "West African Peanut Stew",
     is-nf: false,
     is-gf: true,
-    image-path: "imgs/manapua.jpg",
+    image-path: "imgs/peanutstew.jpg",
     image-above: true,
     adapted-from: "Purple Carrot",
     (
@@ -1450,16 +1467,28 @@
       ([2], [red onions], [peeled and chopped]),
       ([8 tsp], [vegetable broth concentrate]),
       ([#frac(1, 2) cup], [organic peanut butter]),
-      ([2 tsp], [sriracha], [partial use]),
-      ([27.52 oz], [crushed tomatoes], [partial use]),
+      ([2 tsp], [sriracha]),
+      ([15 oz], [crushed tomatoes]),
       ([8 oz], [Swiss chard], [leaves and stems thinly sliced]),
       ([#frac(1, 2) cup], [peanuts]),
-      ([2 tbsp], [olive oil], [from your kitchen]),
+      ([2 tbsp], [olive oil]),
       ([to taste], [salt]),
       ([to taste], [pepper]),
     ),
     [
-      Description
+      Combine #u[1 cup white quinoa], #u[2 cups water], and a pinch of salt in a small saucepan.
+      Bring to a boil, cover, reduce heat to low, and cook until water is absorbed and grains are tender, #u[12-15 mins].
+      Remove from heat, fluff with a fork, then cover to keep warm.
+
+      Meanwhile, heat #u[2 tbsp olive oil] in a large pot over medium-high heat.
+      Add #u[4 cloves garlic], #u[2 oz ginger], #u[2 red onions], and a pinch of salt.
+      Cook until fragrant, #u[2-3 mins]. Stir in #u[8 tsp vegetable broth concentrate], #u[4 cups water], #u[1/2 tsp salt], and a pinch of pepper. Bring to a boil, reduce heat to low, and simmer until warmed through, #u[3-5 mins].\
+
+      Stir in #u[1/2 cup organic peanut butter], #u[1/2 of the doubled sriracha (2 tsp total)], #u[1 can crushed tomatoes], and #u[8 oz Swiss chard].\
+      Cook until stew has thickened slightly and chard has wilted, #u[4-5 mins]. Add more sriracha if you prefer more heat.
+
+      Top with cooked quinoa and sprinkle with #u[1/2 cup peanuts].
+
 
     ],
   ),
@@ -1486,6 +1515,7 @@
 // #columns (2)[
 // #make-index (title : [Ingredients Index], outlined : true, use-page-counter : true)
 // ]
+
 
 
 
