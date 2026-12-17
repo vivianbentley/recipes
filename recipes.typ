@@ -168,11 +168,14 @@
   is-nf: false,
   is-gf: false,
   is-colbreak: true,
+  page-break-before: false,
   adapted-from: none,
   image-path: none,
   image-above: false,
   image-below: false,
-  post_it_note: none,
+  note_below: none,
+  note_above: none,
+  colbreak-me: none,
 ) = {
   assert(recipe-type in recipe-types, message: "bad recipe type >:(")
   let gluten-freeable = if is-gf { "gf" } else { none }
@@ -184,6 +187,10 @@
   return (
     recipe-type: recipe-type,
     content: [
+      #if page-break-before {
+        pagebreak(weak: true)
+      }
+
       #if recipe-image != none and not image-below {
         recipe-image
         if image-above { v(0.3cm) }
@@ -204,8 +211,8 @@
           )
         }
       ]
-      #if post_it_note != none {
-        block(height: auto, fill: olive.lighten(85%), inset: 8pt, radius: 4pt, post_it_note, stroke: olive.darken(20%))
+      #if note_above != none {
+        block(height: auto, fill: olive.lighten(85%), inset: 8pt, radius: 4pt, note_above, stroke: olive.darken(20%))
       }
       #label(title)
       #v(0.2cm)
@@ -213,9 +220,14 @@
       #v(0.2cm)
       #align(center, ingredient-table(ingredients))
       #v(0.3cm)
+      #if colbreak-me != none { colbreak(weak: true) }
       #description
       #v(0.5cm)
       #if recipe-image != none and image-below { recipe-image }
+      #v(0.5cm)
+      #if note_below != none {
+        block(height: auto, fill: olive.lighten(85%), inset: 8pt, radius: 4pt, note_below, stroke: olive.darken(20%))
+      }
       #if is-colbreak { colbreak() } else {
         line(length: 100%)
         v(0.3cm)
@@ -314,7 +326,7 @@
 
       Serve noodles with cooked tofu and #g(3).
     ],
-    post_it_note: "Miles and Madi made us this dinner when we visited them in Florida. I love peanut butter forward dishes",
+    note_above: "Miles and Madi made us this dinner when we visited them in Florida. I love peanut butter forward dishes",
   ),
   recipe(
     "breakfast",
@@ -381,7 +393,7 @@
     is-nf: true,
     image-path: "imgs/rajma.jpg",
     image-below: true,
-    post_it_note: "The first dish Roumen cooked for me, and won over my stomache. A hearty, reliable dish.",
+    note_above: "The first dish Roumen cooked for me, and won over my stomache. A hearty, reliable dish.",
 
     adapted-from: "The Recipe Hut",
     (
@@ -415,9 +427,8 @@
       ([1 teaspoon], [salt]),
       ([1 1/2 teaspoons], [vegetable oil]),
     ),
-    [S
+    [
 
-      Sauté the Spices:
       Heat 2-3 tbsp olive oil in a pot. Add 1 tsp cumin seeds and let it splutter.
       Add 2-3 cloves, 7-8 peppercorns, 1 cardamom pod, and 2 bay leaves. Sauté for #u[1 minute].
       Add 1 finely chopped onion and cook for #u[2-3 minutes] until translucent, adding a pinch of salt.
@@ -444,7 +455,7 @@
     image-below: true,
     is-gf: true,
     is-nf: true,
-    post_it_note: "My Aunty and Uncle cooked this for us, and I just had to get the recipe. An excellent chili recipe and you can tune the spice to just how you like",
+    note_above: "My Aunty and Uncle cooked this for us, and I just had to get the recipe. An excellent chili recipe and you can tune the spice to just how you like",
     adapted-from: "Aunty and Uncle family recipe",
     (
       ([3 tablespoons], [avocado oil]),
@@ -463,6 +474,7 @@
       ([2 cups], [vegetable broth]),
       ([2], [bay leaves]),
     ),
+    colbreak-me: true,
     [ In a large pot, heat avocado oil over medium heat.
       Add 2 cups diced yellow onion and 3 cloves minced garlic. Sauté for about #u[5 minutes] until the onions are softened.
 
@@ -484,7 +496,7 @@
     // image-above: true,
     image-path: "imgs/Vegan-Cauliflower-Soup-7.jpg",
     adapted-from: link("https://happykitchen.rocks/silky-vegan-cauliflower-soup/")[Happy Kitchen],
-    post_it_note: "This recipe made me realize that soup is basically just a vegetable hot smoothie",
+    note_above: "This recipe made me realize that soup is basically just a vegetable hot smoothie",
     (
       ([1 head], ingredient[cauliflower]),
       ([1 tablespoon], [olive oil]),
@@ -592,6 +604,7 @@
       ([16 ounces], [medium-firm tofu]),
       ([1 3/4 cups], [cooked black beans]),
     ),
+    colbreak-me: true,
     [
       Start rice cooking in the rice cooker. Add sesame oil and vegetable oil to a large pot.
       Add diced onion, scallion whites, garlic, and ginger until garlic softens and onions begin to throw translucent (about 2 minutes). Add the gochugaru and stir regularly so that it doesn't burn.
@@ -652,7 +665,7 @@
     "Brocolli Cheddar Orzo",
     is-gf: true,
     is-nf: true,
-    image-above: true,
+    image-below: true,
     image-path: "imgs/vegan-broccoli-cheddar-orzo-2.jpg",
     adapted-from: link("https://naturallieplantbased.com/vegan-broccoli-cheddar-orzo/")[Naturallieplantbased],
     (
@@ -724,7 +737,7 @@
     "bread",
     "Red Bean Bread",
     is-nf: true,
-    image-below: true,
+    image-above: true,
     adapted-from: "The Korean Vegan Cookbook",
     image-path: "imgs/braided red bean bread1.jpg",
     (
@@ -741,6 +754,7 @@
       ([], [coarse sea salt], [for sprinkling]),
       ([1 Tbsp], [toasted sesame seeds]),
     ),
+    colbreak-me: true,
     [In a small bowl, mix #u[1 cup] warm water, #u[#half cup] warmed plant milk, #u[2 Tbsp] sugar, and #u[2 tsp] active dry yeast. Set aside #u[10 mins], until foamy.
 
       In a large bowl, combine #u[4 cups] flour, #u[1 tsp] salt, and #u[2 Tbsp] olive oil. Add yeast mixture and stir with a wooden spoon until a dough forms.
@@ -764,7 +778,7 @@
   ),
   recipe(
     "bread",
-    "Focacia",
+    "Focaccia",
     is-nf: true,
     image-path: "imgs/focaccia.jpg",
     image-below: true,
@@ -1040,6 +1054,7 @@
     is-gf: true,
     is-nf: true,
     image-below: true,
+    page-break-before: true,
     adapted-from: "America's Test Kitchen",
     image-path: "imgs/couscous.jpg",
     (
@@ -1335,10 +1350,11 @@
     "main",
     "Crispy Tofu Tacos",
     image-path: "imgs/crispytofutaco.jpg",
-    image-below: true,
+    image-above: true,
     is-gf: false,
     is-nf: true,
     adapted-from: "New York Times",
+    note_below: "The first time I made this extra crunchy because I forgot to drizzle the oil and soy sauce in the beginning. It still tasted good, but the second time was even better.",
     (
       1,
       ([2 blocks], [firm tofu]),
@@ -1363,24 +1379,18 @@
       ([for serving], [radishes], [thinly sliced]),
       ([for serving], [cilantro], [chopped]),
     ),
+    colbreak-me: true,
     [
 
-      Preheat the oven
-      Heat oven to #u[400°F].
-
-      Prepare the tofu
-      Drain tofu, squeezing out excess moisture (it may break into chunks).
-      Coarsely grate tofu onto two #u[11-by-17-inch] foil-lined sheet pans.
+      Pre-heat oven to #u[400°F]. Drain tofu, squeezing out excess moisture. Break into small pieces by hand (or grater if you prefer) onto two #u[11-by-17-inch] silicone sheet-lined pans.
       Drizzle each pan with #u[2 tbsp olive oil] and #u[1 tbsp soy sauce].
       In a small bowl, mix cumin, paprika, garlic powder, onion powder, cayenne, #u[1 tsp salt], and #u[1 tsp pepper].
       Sprinkle half the seasoning over each pan and toss to coat.
       Spread into an even layer.
 
-      Roast the tofu
-      Roast #u[30–35 mins], stirring halfway through and rotating pans,
+      Roast tofu for #u[30–35 mins], stirring halfway through and rotating pans,
       until tofu sizzles, darkens, and crisps.
 
-      Add tomato paste mixture
       Mix tomato paste with remaining #u[3 tbsp olive oil].
       Drizzle half over each pan of tofu and toss to combine.
       Spread evenly and roast again #u[10–15 mins]
@@ -1391,9 +1401,7 @@
       lime zest, and lime juice until creamy.
       Season generously with salt.
 
-      Assemble the tacos
-      Swipe warmed tortillas with avocado cream.
-      Top with crispy tofu, red onion, radishes, and cilantro.
+      Assemble your tacos with avocado cream, crispy tofu, red onion, radishes, and cilantro.
       Serve immediately.
 
     ],
@@ -1406,7 +1414,7 @@
     image-path: "imgs/manapua.jpg",
     image-above: true,
     adapted-from: "Ella's Recipe",
-    post_it_note: "We made the most delicious manapua together. While we didn't write down the filling recipe, (it will live on in Legend only) Ella shared the recipe for the excellent dough",
+    note_below: "We made the most delicious manapua together. While we didn't write down the filling recipe, (it will live on in Legend only) Ella shared the recipe for the excellent dough",
     (
       ([3 cups], [all-purpose flour], [plus extra for rolling]),
       ([1 packet], [active dry yeast]),
@@ -1419,32 +1427,27 @@
       ([1 mug], [water], [for steaming to activate yeast]),
       ([about 2 tbsp per bun], [filling], [of choice]),
     ),
+    colbreak-me: true,
     [
-      Activate the yeast
       Heat #u[1 mug water] until steaming.
       In a small bowl, combine #u[1 packet yeast], #u[2 tsp sugar], and #u[1/4 cup water].
       Set bowl over the mug so steam gently warms the mixture.
       Let sit until yeast foams and doubles in size.
 
-      Mix the dry ingredients
       In a separate bowl, combine #u[3 cups flour] (reserve extra for rolling),
       #u[1 tbsp sugar], and #u[2 tsp baking powder].
       Mix until well combined.
 
-      Make the dough
       Once yeast is active, add yeast mixture, #u[1 tbsp oil], and #u[1 cup water]
       to the flour mixture.
       Mix and knead until combined and smooth.
       Dough should be soft but not very sticky (add flour as needed).
 
-      Let the dough rise
       Cover and let rise in a warm place
       until doubled in size.
 
-      Divide the dough
       Punch down dough and divide into #u[12-18 pieces].
 
-      Fill and steam
       Roll each piece flat.
       Fill with about #u[2 tbsp filling] of choice.
       Pinch closed to seal.
@@ -1475,6 +1478,7 @@
       ([to taste], [salt]),
       ([to taste], [pepper]),
     ),
+    colbreak-me: true,
     [
       Combine #u[1 cup white quinoa], #u[2 cups water], and a pinch of salt in a small saucepan.
       Bring to a boil, cover, reduce heat to low, and cook until water is absorbed and grains are tender, #u[12-15 mins].
@@ -1523,6 +1527,7 @@
 #for i in recipe-types.map(recipe-type => [
   = #recipe-type;s
   #for j in all-recipes.filter(recipe => recipe.recipe-type == recipe-type) { j.content }
+  // .sorted(key: recipe => recipe.title)
 ]) { i }
 
 #box()<end>
